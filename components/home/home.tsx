@@ -2,7 +2,8 @@
 
 import { motion } from "motion/react";
 import { useRouter } from "next/navigation";
-import { useId, useState } from "react";
+import { LoaderCircle } from "lucide-react";
+import { useId, useState, useTransition } from "react";
 import { ShineButton } from "@/components/prestigeui/shine-button";
 import { SegmentedControl } from "@/components/ui/SegmentedControl";
 import { parseAddress } from "@/lib/stellar/address";
@@ -45,10 +46,13 @@ export function Home() {
   const [value, setValue] = useState("");
   const [network, setNetwork] = useState<Network>("public");
   const [error, setError] = useState<string | null>(null);
+  // Stays true until the wrap page has replaced this one, so the button can show progress.
+  const [pending, startTransition] = useTransition();
   const inputId = useId();
   const errorId = useId();
 
   const go = (raw: string) => {
+    if (pending) return;
     const parsed = parseAddress(raw);
     if (parsed.kind === "invalid") {
       setError(raw.trim() ? "That doesn't look like a Stellar address. Wallet addresses start with G and are 56 characters." : "Paste a wallet address first.");
@@ -63,7 +67,7 @@ export function Home() {
       return;
     }
     setError(null);
-    router.push(`/wrap/${encodeURIComponent(parsed.value)}${network === "testnet" ? "?network=testnet" : ""}`);
+    startTransition(() => router.push(`/wrap/${encodeURIComponent(parsed.value)}${network === "testnet" ? "?network=testnet" : ""}`));
   };
 
   return (
@@ -144,8 +148,20 @@ export function Home() {
               compact={false}
             />
           </div>
-          <ShineButton type="submit" className="h-14 bg-bone px-8 text-[17px] font-bold text-klein sm:ml-auto">
-            Unwrap my year
+          <ShineButton
+            type="submit"
+            aria-busy={pending}
+            aria-disabled={pending}
+            className="h-14 bg-bone px-8 text-[17px] font-bold text-klein sm:ml-auto aria-busy:cursor-wait"
+          >
+            {pending ? (
+              <span className="flex items-center gap-2.5">
+                <LoaderCircle aria-hidden className="size-5 motion-safe:animate-spin" strokeWidth={2.6} />
+                Unwrapping…
+              </span>
+            ) : (
+              "Unwrap my year"
+            )}
           </ShineButton>
         </div>
         <p className="type-body mt-5 text-[15px] text-bone/75">
