@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 
-/** Drop your track at public/audio/wrap-theme.mp3. A missing file just hides the music button. */
+/** "White Petals" by Keys of Moon (credited in the home footer). A missing file just hides the music button. */
 export const MUSIC_SRC = "/audio/wrap-theme.mp3";
 const TARGET_VOLUME = 0.7;
 
@@ -24,7 +24,8 @@ export function useMusic(src = MUSIC_SRC): Music {
   useEffect(() => {
     const a = new Audio(src);
     a.loop = true;
-    a.preload = "auto";
+    // Stream on play instead of pulling the whole track before the story starts.
+    a.preload = "metadata";
     a.volume = 0;
     const onError = () => setAvailable(false);
     a.addEventListener("error", onError);
