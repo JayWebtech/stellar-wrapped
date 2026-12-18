@@ -8,6 +8,7 @@ import { MembershipCard } from "@/components/prestigeui/membership-card";
 import { useStory } from "@/components/story/story";
 import { shortAddress } from "@/lib/stellar/address";
 import { feeComparison, fmtAmount, fmtCompact, fmtInt, fmtMonthYear, fmtUsd } from "@/lib/wrap/format";
+import { xShareUrl } from "@/lib/wrap/share-text";
 import type { WrapStats } from "@/lib/wrap/types";
 import { CountUp, EASE_OUT, Headline, Lede, Pill, SlideShell } from "./kit";
 import { PERSONA_STICKER, Sticker } from "./stickers";
@@ -242,18 +243,35 @@ export function FinalSlide({ stats, handle, shareUrl }: { stats: WrapStats; hand
           </motion.div>
         ))}
       </div>
-      <div className="mt-auto flex w-full max-w-[360px] items-center justify-center gap-2" data-share-ignore>
-        <CopyButton textToCopy={shareUrl} text="Copy link" className="h-10 rounded-full bg-[var(--fg)] px-4 text-[14px] font-semibold text-[var(--bg)]" />
-        <button
-          type="button"
-          onClick={() => goTo(1)}
-          className="flex h-10 items-center gap-1.5 rounded-full border-2 border-[var(--fg)]/40 px-4 text-[14px] font-semibold transition-transform active:scale-95"
+      <div className="mt-auto flex w-full max-w-[360px] flex-col gap-2.5" data-share-ignore>
+        <a
+          href={xShareUrl(stats)}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="flex h-12 items-center justify-center gap-2.5 rounded-full bg-[var(--fg)] text-[16px] font-bold text-[var(--bg)] transition-transform active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--fg)]"
         >
-          <RotateCcw className="size-4" /> Replay
-        </button>
-        <Link href="/" className="flex h-10 items-center rounded-full border-2 border-[var(--fg)]/40 px-4 text-[14px] font-semibold transition-transform active:scale-95">
-          New wallet
-        </Link>
+          <svg aria-hidden viewBox="0 0 24 24" className="size-[17px] fill-current">
+            <path d="M18.24 2.25h3.31l-7.23 8.26 8.5 11.24h-6.66l-5.21-6.82-5.97 6.82H1.68l7.73-8.84L1.25 2.25h6.83l4.71 6.23 5.45-6.23Zm-1.16 17.52h1.83L7.08 4.13H5.12l11.96 15.64Z" />
+          </svg>
+          Share on X
+        </a>
+        <div className="flex items-center justify-center gap-2">
+          <CopyButton
+            textToCopy={shareUrl}
+            text="Copy link"
+            className="h-10 rounded-full border-2 border-[var(--fg)]/40 bg-transparent px-4 text-[14px] font-semibold text-[var(--fg)]"
+          />
+          <button
+            type="button"
+            onClick={() => goTo(1)}
+            className="flex h-10 items-center gap-1.5 rounded-full border-2 border-[var(--fg)]/40 px-4 text-[14px] font-semibold transition-transform active:scale-95"
+          >
+            <RotateCcw className="size-4" /> Replay
+          </button>
+          <Link href="/" className="flex h-10 items-center rounded-full border-2 border-[var(--fg)]/40 px-4 text-[14px] font-semibold transition-transform active:scale-95">
+            New wallet
+          </Link>
+        </div>
       </div>
     </SlideShell>
   );

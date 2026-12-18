@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, Outfit, Instrument_Serif } from "next/font/google";
+import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 
@@ -9,9 +10,14 @@ const outfit = Outfit({ subsets: ["latin"], variable: "--font-outfit" });
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"], variable: "--font-archivo" });
 
+const description = "Paste a Stellar wallet address and replay your 2026 on chain as a story.";
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: "Stellar Wrapped 2026",
-  description: "Paste a Stellar wallet address and replay your 2026 on chain as a story.",
+  description,
+  openGraph: { type: "website", url: "/", siteName: "Stellar Wrapped", title: "Stellar Wrapped 2026", description },
+  twitter: { card: "summary_large_image", title: "Stellar Wrapped 2026", description },
 };
 
 export const viewport: Viewport = {
